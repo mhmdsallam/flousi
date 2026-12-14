@@ -1,0 +1,37 @@
+<!-- 
+  Permissions and Service declarations for AndroidManifest.xml
+  Needed for automatic SMS and Notification intercept
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.flousi.app">
+
+    <!-- Required Permissions -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.READ_SMS" />
+
+    <application>
+
+        <!-- 1. Notification Listener Service (InstaPay & Wallet notifications) -->
+        <service
+            android:name=".FlousiNotificationListener"
+            android:label="فلوسي - مستمع الإشعارات الذكي"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- 2. SMS Broadcast Receiver (Bank incoming SMS) -->
+        <receiver
+            android:name=".FlousiSmsReceiver"
+            android:permission="android.permission.BROADCAST_SMS"
+            android:exported="true">
+            <intent-filter android:priority="999">
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+</manifest>
